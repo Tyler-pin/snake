@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f172a">
+  <title>Snake</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <header>
+      <h1>🐍 Snake</h1>
+      <div id="scores">
+        <div class="score-box">
+          <span class="label">Score</span>
+          <span id="score">0</span>
+        </div>
+        <div class="score-box">
+          <span class="label">Record</span>
+          <span id="best">0</span>
+        </div>
+      </div>
+    </header>
+
+    <div id="board-wrap">
+      <canvas id="board" width="480" height="480" aria-label="Plateau de jeu"></canvas>
+      <div id="overlay" class="visible">
+        <div id="overlay-title">Snake</div>
+        <div id="overlay-text">Appuyez sur Espace ou touchez l'écran pour jouer</div>
+        <button id="btn-play">Jouer</button>
+      </div>
+    </div>
+
+    <footer>
+      <p id="hint-desktop">Flèches ou ZQSD pour diriger • Espace : pause</p>
+      <p id="hint-touch" hidden>Glissez le doigt pour diriger</p>
+    </footer>
+  </main>
+
+  <script src="game.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

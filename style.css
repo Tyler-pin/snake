@@ -1,0 +1,143 @@
+:root {
+  --bg: #0f172a;
+  --panel: #1e293b;
+  --grid-a: #16213a;
+  --grid-b: #1a2744;
+  --snake: #4ade80;
+  --snake-head: #22c55e;
+  --food: #f87171;
+  --text: #e2e8f0;
+  --accent: #4ade80;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+  touch-action: none;
+}
+
+#app {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+}
+
+header {
+  width: min(480px, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+#scores { display: flex; gap: 10px; }
+
+.score-box {
+  background: var(--panel);
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 6px 14px;
+  text-align: center;
+  min-width: 72px;
+}
+
+.score-box .label {
+  display: block;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #94a3b8;
+}
+
+.score-box span:last-child {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+#board-wrap {
+  position: relative;
+  width: min(480px, 92vmin);
+  height: min(480px, 92vmin);
+}
+
+#board {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  border: 2px solid #334155;
+  background: var(--grid-a);
+  display: block;
+}
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.88);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+#overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#overlay-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+#overlay-text {
+  font-size: 0.95rem;
+  color: #cbd5e1;
+  max-width: 300px;
+}
+
+#btn-play {
+  background: var(--accent);
+  color: #0f172a;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 36px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#btn-play:hover { filter: brightness(1.1); }
+
+footer {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  text-align: center;
+}
+
+@media (pointer: coarse) {
+  #hint-desktop { display: none; }
+  #hint-touch { display: block !important; }
+}
