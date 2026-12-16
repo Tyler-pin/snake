@@ -13,8 +13,17 @@ Jeu du Snake en PWA (Progressive Web App) : une fois installée, elle fonctionne
 
 - **Flèches** ou **ZQSD** : diriger le serpent
 - **Espace** : démarrer / pause
-- Sur mobile : glissez le doigt
-- Le record est sauvegardé localement
+- Sur mobile : glissez le doigt ou utilisez les flèches à l'écran
+- 3 niveaux de difficulté (vitesse de départ et accélération différentes)
+- Le record est sauvegardé par difficulté, localement
+- Bouton 🔊 pour couper les effets sonores
+
+## Architecture
+
+- `game.js` — classe `Game` (machine à états `READY / RUNNING / PAUSED / OVER`),
+  boucle `requestAnimationFrame` à pas de temps fixe, file de virages (anti-demi-tour),
+  sons WebAudio générés à la volée (aucun asset), rendu net sur écrans haute densité (DPR)
+- `style.css` — interface responsive, pavé directionnel sur écrans tactiles, safe-area iOS
 
 ## Tester en local
 
@@ -27,6 +36,6 @@ python3 -m http.server 8080
 
 ## Fichiers
 
-- `index.html` / `style.css` / `game.js` — le jeu (canvas, score, record, vitesse progressive)
+- `index.html` / `style.css` / `game.js` — le jeu (canvas, score, record, difficultés, sons)
 - `manifest.webmanifest` — manifeste PWA (mode standalone, icônes)
 - `sw.js` — service worker : pré-cache de tous les fichiers, fonctionne hors ligne
