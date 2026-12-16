@@ -2,8 +2,9 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Jeu du Snake, jouable hors ligne">
   <title>Snake</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png">
@@ -14,30 +15,50 @@
   <main id="app">
     <header>
       <h1>🐍 Snake</h1>
-      <div id="scores">
-        <div class="score-box">
-          <span class="label">Score</span>
-          <span id="score">0</span>
+      <div id="header-controls">
+        <div id="scores">
+          <div class="score-box">
+            <span class="label">Score</span>
+            <span id="score">0</span>
+          </div>
+          <div class="score-box">
+            <span class="label">Record</span>
+            <span id="best">0</span>
+          </div>
         </div>
-        <div class="score-box">
-          <span class="label">Record</span>
-          <span id="best">0</span>
-        </div>
+        <button id="btn-sound" aria-label="Couper le son">🔊</button>
       </div>
     </header>
 
     <div id="board-wrap">
-      <canvas id="board" width="480" height="480" aria-label="Plateau de jeu"></canvas>
+      <canvas id="board" aria-label="Plateau de jeu"></canvas>
       <div id="overlay" class="visible">
         <div id="overlay-title">Snake</div>
         <div id="overlay-text">Appuyez sur Espace ou touchez l'écran pour jouer</div>
+        <label id="difficulty-label">
+          Difficulté
+          <select id="difficulty">
+            <option value="facile">Facile</option>
+            <option value="normal" selected>Normal</option>
+            <option value="expert">Expert</option>
+          </select>
+        </label>
         <button id="btn-play">Jouer</button>
+      </div>
+    </div>
+
+    <div id="dpad" aria-label="Contrôles tactiles">
+      <button data-dir="up" aria-label="Haut">▲</button>
+      <div>
+        <button data-dir="left" aria-label="Gauche">◀</button>
+        <button data-dir="down" aria-label="Bas">▼</button>
+        <button data-dir="right" aria-label="Droite">▶</button>
       </div>
     </div>
 
     <footer>
       <p id="hint-desktop">Flèches ou ZQSD pour diriger • Espace : pause</p>
-      <p id="hint-touch" hidden>Glissez le doigt pour diriger</p>
+      <p id="hint-touch" hidden>Glissez le doigt ou utilisez les flèches à l'écran</p>
     </footer>
   </main>
 
