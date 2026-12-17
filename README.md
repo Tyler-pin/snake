@@ -23,6 +23,11 @@ Jeu du Snake en PWA (Progressive Web App) : une fois installée, elle fonctionne
 - `game.js` — classe `Game` (machine à états `READY / RUNNING / PAUSED / OVER`),
   boucle `requestAnimationFrame` à pas de temps fixe, file de virages (anti-demi-tour),
   sons WebAudio générés à la volée (aucun asset), rendu net sur écrans haute densité (DPR)
+- **Rendu réaliste** : pelouse générée procéduralement (brins, taches de lumière, vignettage),
+  serpent dessiné en tube continu lissé (Catmull-Rom) avec déplacement interpolé entre les cases,
+  ondulation du corps, écailles, dégradés d'éclairage (lumière venant du haut-gauche),
+  ombre portée douce, tête détaillée (yeux à pupille verticale, langue bifide),
+  pomme avec dégradé, reflet, tige, feuille et ombre, particules à la capture
 - `style.css` — interface responsive, pavé directionnel sur écrans tactiles, safe-area iOS
 
 ## Tester en local

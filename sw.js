@@ -1,4 +1,4 @@
-const CACHE = 'snake-v2';
+const CACHE = 'snake-v3';
 const ASSETS = [
   './',
   './index.html',
